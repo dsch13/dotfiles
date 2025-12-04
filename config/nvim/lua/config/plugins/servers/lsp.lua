@@ -2,6 +2,7 @@
 --- @field cmd string
 --- @field config table
 --- @field disabled boolean
+--- @field install boolean
 
 --- @type ServerDefinition[]
 return {
@@ -69,5 +70,8 @@ return {
 	},
 	rzls = {
 		disabled = true,
+	},
+	rust_analyzer = {
+		cmd = { "rust-analyzer" },
 	},
 }

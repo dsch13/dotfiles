@@ -1,4 +1,4 @@
-local rzls_enabled = false
+local rzls_enabled = true
 
 local function roslyn_cmd()
 	local mason_path = vim.fn.stdpath("data") .. "/mason/packages/roslyn"

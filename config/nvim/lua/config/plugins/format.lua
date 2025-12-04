@@ -34,6 +34,10 @@ return {
 				command = "csharpier",
 				args = { "format", "--write-stdout" },
 				stdin = true,
+				condition = function(self, ctx)
+					local start_index = string.find(ctx.filename, "Bound")
+					return start_index == nil
+				end,
 			},
 			stylua = {
 				command = "stylua",
@@ -42,7 +46,7 @@ return {
 			},
 			ruff_format = {
 				command = "ruff",
-				args = { "--stdin-filename", "$FILENAME", "-" },
+				-- args = { "--stdin-filename", "$FILENAME", "-" },
 				stdin = true,
 			},
 			prettier = {

@@ -8,7 +8,7 @@ return {
 		suggestion = {
 			auto_trigger = true,
 		},
-		copilot_model = "gemini-2.5-pro",
+		-- copilot_model = "gpt-5-codex",
 	},
 	init = function()
 		vim.api.nvim_create_autocmd("User", {

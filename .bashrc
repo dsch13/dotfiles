@@ -5,13 +5,14 @@
 # ------------------------------------------------------
 iatest=$(expr index "$-" i)
 
-[ -f /usr/bin/fastfetch ] && fastfetch
+# [ -f /usr/bin/fastfetch ] && fastfetch
 [ -f /etc/bashrc ] && . /etc/bashrc
 [ -f /usr/share/bash-completion/bash_completion ] && . /usr/share/bash-completion/bash_completion
 [ -f /etc/bash_completion ] && . /etc/bash_completion
 [ -f ~/.bash_imports ] && . ~/.bash_imports
 [ -f ~/.bash_aliases ] && . ~/.bash_aliases
 [ -f ~/.bash_profile ] && . ~/.bash_profile
+[ -f ~/.bash_functions ] && . ~/.bash_functions
 
 if [ -n "$SSH_CONNECTION" ]; then
   echo -ne "\033]0;🌐 SSH: $(hostname)\007"
@@ -76,7 +77,7 @@ export PATH="$JAVA_HOME/bin:$ANDROID_SDK_ROOT/tools/bin:$ANDROID_SDK_ROOT/platfo
 
 # .NET
 export DOTNET_ROOT=/usr/share/dotnet
-export PATH="$PATH:$DOTNET_ROOT:$DOTNET_ROOT/tools"
+export PATH="$PATH:$DOTNET_ROOT:$DOTNET_ROOT/tools:$HOME/.dotnet/tools"
 
 # PyEnv
 export PYENV_ROOT="$HOME/.pyenv"

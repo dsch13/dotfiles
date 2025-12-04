@@ -19,19 +19,21 @@ return {
 		},
 	},
 	opts = {
+		mode = "legacy",
 		provider = "copilot",
 		providers = {
 			copilot = {
-				model = "claude-3.7-sonnet",
+				model = "claude-sonnet-4", -- Excellent for complex reasoning and planning
 			},
 		},
 		prompt_logger = {
 			enabled = false,
 		},
+		-- Disable auto_suggestions in Avante to rely on copilot.lua for inline completions
+		-- This avoids duplication and cost optimization
 		auto_suggestions_provider = nil,
 		behavior = {
 			use_cwd_as_project_root = true,
-			enable_cursor_planning_mode = true,
 		},
 		file_selector = {
 			provider = "telescope",

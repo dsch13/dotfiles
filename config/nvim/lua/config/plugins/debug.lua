@@ -8,14 +8,19 @@ return {
 		"rcarriga/nvim-dap-ui",
 		"theHamsta/nvim-dap-virtual-text",
 		"jbyuki/one-small-step-for-vimkind",
+		"microsoft/debugpy",
 		{ "Joakker/lua-json5", build = "./install.sh" },
+		{
+			"mfussenegger/nvim-dap-python",
+			lazy = true,
+			config = function()
+				local python = vim.fn.expand("~/.local/share/nvim/mason/packages/debugpy/venv/bin/python")
+				require("dap-python").setup(python)
+			end,
+		},
 	},
 	init = function()
-		require("mason-nvim-dap").setup({
-			handlers = {
-				python = function(_) end,
-			},
-		})
+		require("mason-nvim-dap").setup()
 		require("config.plugins.debug.visuals").setup()
 
 		local dap = require("dap")
