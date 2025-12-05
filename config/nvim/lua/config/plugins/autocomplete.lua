@@ -11,9 +11,44 @@ return {
 			config = function()
 				require("luasnip.loaders.from_vscode").lazy_load()
 				local luasnip = require("luasnip")
+				local types = require("luasnip.util.types")
+
+				luasnip.setup({
+					exit_roots = true,
+					region_check_events = "CursorMoved,CursorHold,InsertLeave",
+					delete_check_events = "TextChanged,InsertLeave",
+					ext_opts = {
+						[types.insertNode] = {
+							unvisited = {
+								hl_group = "LuaSnipUnvisited",
+								virt_text = { { "●", "LuaSnipUnvisited" } },
+								virt_text_pos = "inline",
+							},
+							active = {
+								hl_group = "LuaSnipActive",
+								virt_text = { { "▶", "LuaSnipActive" } },
+								virt_text_pos = "inline",
+							},
+						},
+						[types.exitNode] = {
+							unvisited = {
+								hl_group = "LuaSnipUnvisited",
+								virt_text = { { "●", "LuaSnipUnvisited" } },
+								virt_text_pos = "inline",
+							},
+						},
+						[types.choiceNode] = {
+							unvisited = { hl_group = "LuaSnipUnvisited" },
+							active = { hl_group = "LuaSnipChoiceActive" },
+						},
+					},
+				})
+				vim.api.nvim_set_hl(0, "LuaSnipUnvisited", { link = "Comment" })
+				vim.api.nvim_set_hl(0, "LuaSnipActive", { link = "MatchParen" })
+				vim.api.nvim_set_hl(0, "LuaSnipChoiceActive", { link = "Identifier" })
 
 				local function remove_snippet(ft, keys)
-					local existing_snippets = luasnip.get_snippets(ft) -- Correct API
+					local existing_snippets = luasnip.get_snippets(ft)
 
 					if existing_snippets then
 						for _, key in ipairs(keys) do
@@ -34,13 +69,29 @@ return {
 					"vmounted",
 					"vbeforeMount",
 				})
+
+				vim.keymap.set({ "i", "s" }, "<C-k>", function()
+					luasnip.expand_or_jump()
+				end, { silent = true })
+
+				vim.keymap.set({ "i", "s" }, "<C-j>", function()
+					luasnip.jump(-1)
+				end, { silent = true })
+
+				vim.keymap.set({ "i", "s" }, "<C-e>", function()
+					if luasnip.choice_active() then
+						luasnip.change_choice(1)
+					end
+				end, { silent = true })
 			end,
 		},
 	},
 	---@module "blink.cmp"
 	---@type blink.cmp.Config
 	opts = {
-		keymap = { preset = "default" },
+		keymap = {
+			preset = "default",
+		},
 		snippets = { preset = "luasnip" },
 		appearance = {
 			nerd_font_variant = "mono",
@@ -56,6 +107,16 @@ return {
 		},
 		fuzzy = { implementation = "prefer_rust" },
 		completion = {
+			documentation = {
+				auto_show = true,
+				auto_show_delay_ms = 150,
+				window = { border = "rounded" },
+			},
+			accept = {
+				expand_snippet = function(snippet)
+					require("luasnip").lsp_expand(snippet)
+				end,
+			},
 			menu = { border = "rounded" },
 			ghost_text = { enabled = false },
 		},

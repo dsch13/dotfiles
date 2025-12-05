@@ -18,8 +18,13 @@ vim.opt.backup = false
 vim.opt.undodir = os.getenv("HOME") .. "/.vim/undodir"
 vim.opt.undofile = true
 
--- better colors
+-- Display settings
 vim.opt.termguicolors = true
+vim.opt.winborder = "solid"
+vim.opt.wrap = true
+vim.opt.showbreak = "↪ "
+vim.opt.breakindent = true
+vim.opt.laststatus = 3
 
 -- enable mouse
 vim.opt.mouse = "a"
@@ -29,9 +34,7 @@ vim.opt.breakindent = true
 
 -- decrease update time
 vim.opt.updatetime = 50
-
--- decrease mapped sequence wait time
-vim.opt.timeoutlen = 300
+vim.opt.timeoutlen = 200
 
 -- show whitespace characters
 vim.opt.list = true
@@ -41,15 +44,13 @@ vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
 vim.opt.inccommand = "split"
 
 -- keep 10 lines between cursor and edge of screen
-vim.opt.scrolloff = 10
-vim.opt.sidescrolloff = 10
+vim.opt.scrolloff = 15
+vim.opt.sidescrolloff = 15
 
 -- make searching case insensitive
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
-
--- Statusline on last window
-vim.opt.laststatus = 3
+vim.opt.hlsearch = true
 
 -- Set clipboard provider based on environment
 vim.schedule(function()
