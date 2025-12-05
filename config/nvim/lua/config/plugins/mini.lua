@@ -60,8 +60,16 @@ return {
 				end,
 			})
 
-			require("mini.surround").setup({})
-			vim.keymap.set({ "n", "x" }, "s", "<NOP>", { noremap = true, silent = true })
+			require("mini.surround").setup({
+				mappings = {
+					add = "sa", -- Add surrounding
+					delete = "sd", -- Delete surrounding
+					find = "sf", -- Find surrounding to the right
+					find_left = "sF", -- Find surrounding to the left
+					highlight = "sh", -- Highlight surrounding
+					replace = "sr", -- Replace surrounding
+				},
+			})
 		end,
 	},
 }

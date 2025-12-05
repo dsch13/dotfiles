@@ -9,6 +9,7 @@ return {
 			default = {},
 			typescript = { "region", "imports" },
 			cs = { "region", "imports" },
+			lua = {},
 		},
 	},
 	init = function()

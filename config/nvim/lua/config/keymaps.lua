@@ -34,6 +34,10 @@ vim.keymap.set("n", "<space>x", "<cmd>source %<CR>")
 -- clear highlights on search when pressing <Esc> in normal mode
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 
+-- inserting comments
+vim.keymap.set("n", "gco", "o<esc>Vcx<esc>:normal gcc<CR>fxa<bs>", { desc = "Add comment below" })
+vim.keymap.set("n", "gcO", "O<esc>Vcx<esc>:normal gcc<CR>fxa<bs>", { desc = "Add comment above" })
+
 local function copy_relative_path()
 	local path = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ":~:.")
 	if path == "" then

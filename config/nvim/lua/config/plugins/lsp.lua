@@ -23,7 +23,8 @@ return {
 				keys.set_keys(event, client)
 				highlight.highlight(event, client)
 				diagnostics.setup_diagnostics()
-				autocmd.setup()
+
+				autocmd.setup(event.group)
 			end,
 		})
 
