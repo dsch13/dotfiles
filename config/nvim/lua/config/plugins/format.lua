@@ -8,7 +8,7 @@ return {
 				return
 			end
 
-			return { lsp_fallback = true, timeout_ms = 1000 }
+			return { lsp_fallback = true, timeout_ms = 2000 }
 		end,
 		hooks = {
 			after_format = function(bufnr)
@@ -27,7 +27,7 @@ return {
 			vue = { "prettier" },
 			markdown = { "prettier" },
 			sh = { "shfmt" },
-			["_"] = {},
+			["*"] = {},
 		},
 		formatters = {
 			csharpier = {
@@ -35,29 +35,11 @@ return {
 				args = { "format", "--write-stdout" },
 				stdin = true,
 				condition = function(self, ctx)
-					local start_index = string.find(ctx.filename, "Bound")
-					return start_index == nil
+					if not ctx or not ctx.filename then
+						return true
+					end
+					return not ctx.filename:find("Bound", 1, true)
 				end,
-			},
-			stylua = {
-				command = "stylua",
-				args = { "-" },
-				stdin = true,
-			},
-			ruff_format = {
-				command = "ruff",
-				-- args = { "--stdin-filename", "$FILENAME", "-" },
-				stdin = true,
-			},
-			prettier = {
-				command = "prettier",
-				args = { "--stdin-filepath", "$FILENAME" },
-				stdin = true,
-			},
-			shfmt = {
-				command = "shfmt",
-				args = { "-i", "2" },
-				stdin = true,
 			},
 		},
 	},

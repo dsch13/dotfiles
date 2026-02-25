@@ -28,13 +28,14 @@ return {
 			vim.list_extend(ensure_installed, require("config.plugins.servers.dap"))
 			vim.list_extend(ensure_installed, require("config.plugins.servers.formatter"))
 			vim.list_extend(ensure_installed, require("config.plugins.servers.linter"))
-			-- only include keys where install is nil or true
+
+			local lsp_servers = require("config.plugins.servers.lsp")
 			vim.list_extend(
 				ensure_installed,
 				vim.tbl_filter(function(server)
-					local lsp_config = require("config.plugins.servers.lsp")[server]
+					local lsp_config = lsp_servers[server]
 					return lsp_config == nil or lsp_config.install ~= false
-				end, vim.tbl_keys(require("config.plugins.servers.lsp")))
+				end, vim.tbl_keys(lsp_servers))
 			)
 
 			require("mason-tool-installer").setup({

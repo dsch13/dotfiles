@@ -3,7 +3,6 @@ return {
 	version = "*",
 	event = "InsertEnter",
 	dependencies = {
-		"Kaiser-Yang/blink-cmp-avante",
 		"rafamadriz/friendly-snippets",
 		{
 			"L3MON4D3/LuaSnip",
@@ -92,7 +91,18 @@ return {
 		keymap = {
 			preset = "default",
 		},
-		snippets = { preset = "luasnip" },
+		snippets = {
+			preset = "luasnip",
+			expand = function(snippet)
+				require("luasnip").lsp_expand(snippet)
+			end,
+			active = function()
+				return require("luasnip").in_snippet()
+			end,
+			jump = function(direction)
+				require("luasnip").jump(direction)
+			end,
+		},
 		appearance = {
 			nerd_font_variant = "mono",
 		},
@@ -111,11 +121,6 @@ return {
 				auto_show = true,
 				auto_show_delay_ms = 150,
 				window = { border = "rounded" },
-			},
-			accept = {
-				expand_snippet = function(snippet)
-					require("luasnip").lsp_expand(snippet)
-				end,
 			},
 			menu = { border = "rounded" },
 			ghost_text = { enabled = false },

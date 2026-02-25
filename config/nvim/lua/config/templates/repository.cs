@@ -1,3 +1,9 @@
+using System.Collections.Generic;
+using System.Text;
+using System.Threading.Tasks;
+using Npgsql;
+using NpgsqlTypes;
+
 namespace {{ namespace }};
 
 public class {{ class_name }} : IRepository<T>
@@ -12,9 +18,9 @@ public class {{ class_name }} : IRepository<T>
 
     public async Task<T> LoadAsync()
     {
-        T retVal = new T();
+        T retVal = new();
 
-        StringBuilder cmdStringBuilder = new StringBuilder();
+        StringBuilder cmdStringBuilder = new();
 
         using NpgsqlConnection connection = new(DatabaseHelper.ConnectionString);
         await connection.OpenAsync();

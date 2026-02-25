@@ -12,14 +12,13 @@ return {
 		{ "Joakker/lua-json5", build = "./install.sh" },
 		{
 			"mfussenegger/nvim-dap-python",
-			lazy = true,
 			config = function()
 				local python = vim.fn.expand("~/.local/share/nvim/mason/packages/debugpy/venv/bin/python")
 				require("dap-python").setup(python)
 			end,
 		},
 	},
-	init = function()
+	config = function()
 		require("mason-nvim-dap").setup()
 		require("config.plugins.debug.visuals").setup()
 
@@ -87,6 +86,11 @@ return {
 		end
 
 		require("config.plugins.debug.keys").setup(dap, dapui)
-		require("nvim-dap-virtual-text").setup({})
+		require("nvim-dap-virtual-text").setup({
+			commented = true,
+			only_first_definition = true,
+			all_references = false,
+			virt_text_pos = "eol",
+		})
 	end,
 }
