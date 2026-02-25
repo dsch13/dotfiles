@@ -46,13 +46,8 @@ return {
 				local server_config = server.config or {}
 				vim.lsp.config(name, server_config)
 
-				local enabled = true
-				if server.disabled ~= nil then
-					enabled = not server.disabled
-				end
-
 				---@diagnostic disable-next-line: param-type-mismatch
-				vim.lsp.enable(name, enabled)
+				vim.lsp.enable(name, true)
 			end
 		end
 	end,

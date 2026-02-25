@@ -36,7 +36,7 @@ fi
 # Environment Variables
 # ------------------------------------------------------
 export HISTFILESIZE=10000
-export HISTSIZE=500
+export HISTSIZE=10000
 export HISTTIMEFORMAT="%F %T"
 export HISTCONTROL=erasedups:ignoredups:ignorespace
 shopt -s checkwinsize
@@ -82,7 +82,7 @@ export PATH="$PATH:$DOTNET_ROOT:$DOTNET_ROOT/tools:$HOME/.dotnet/tools"
 # PyEnv
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init - bash)"
+eval "$(pyenv init - bash)" 2>/dev/null
 
 # Node (NVM)
 export NVM_DIR="$HOME/.config/nvm"
@@ -91,7 +91,7 @@ export NVM_DIR="$HOME/.config/nvm"
 
 # Cargo and flatpak
 export PATH="$PATH:$HOME/.local/bin:$HOME/.cargo/bin:/var/lib/flatpak/exports/bin:$HOME/.local/share/flatpak/exports/bin"
-. "$HOME/.cargo/env"
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
 # User local bin
 # Create this directory if it doesn't exist
@@ -162,9 +162,8 @@ alias logs="sudo find /var/log -type f -exec file {} \; | grep 'text' | cut -d' 
 if command -v rg &>/dev/null; then
   alias grep='rg'
 else
-  alias grep='/usr/bin/grep $GREP_OPTIONS'
+  alias grep='/usr/bin/grep --color=auto'
 fi
-unset GREP_OPTIONS
 
 # Top usage
 alias topcpu='/bin/ps -eo pcpu,pid,user,args | sort -k 1 -r | head -10'
@@ -271,7 +270,7 @@ tmuxs() {
   fi
 }
 
-source ~/.bash_completion/alacritty
+[ -f ~/.bash_completion/alacritty ] && source ~/.bash_completion/alacritty
 
 # opencode
-export PATH=/home/dsch/.opencode/bin:$PATH
+export PATH=$HOME/.opencode/bin:$PATH

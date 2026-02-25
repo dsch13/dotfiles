@@ -4,5 +4,4 @@ return {
 	"stylua",
 	"prettier",
 	"shfmt",
-	"csharpier",
 }
