@@ -1,6 +1,6 @@
 local M = {}
 
-function DiagnosticGo(forward)
+local function DiagnosticGo(forward)
 	local error_count = vim.diagnostic.get(0, { severity = vim.diagnostic.severity.ERROR })
 	local total = vim.diagnostic.get(0)
 	if #error_count > 0 then

@@ -63,18 +63,17 @@ M.setup = function(dap, dapui)
                 F11  - Step Into
                 F12  - Step Out
 
-                <leader>db - Breakpoint toggle
+                <leader>b  - Breakpoint toggle
                 <leader>dB - Conditional breakpoint
                 <leader>dl - Logpoint
 
                 <leader>du - UI toggle (left)
-                <leader>dr - REPL toggle
+                <leader>dR - REPL toggle
                 <leader>dT - Threads toggle
-                <leader>dc - Console toggle
+                <leader>dC - Console toggle
                 <leader>de - Evaluate
 
-                <leader>dt - Run to cursor
-                <leader>dL - Run last
+                <leader>dc - Run to cursor
                 <leader>dd - Detach
                 <leader>dx - Terminate
 

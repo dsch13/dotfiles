@@ -15,7 +15,9 @@ vim.opt.smartindent = true
 --Swap and undo
 vim.opt.swapfile = false
 vim.opt.backup = false
-vim.opt.undodir = os.getenv("HOME") .. "/.vim/undodir"
+local undodir = vim.fn.stdpath("state") .. "/undo"
+vim.fn.mkdir(undodir, "p")
+vim.opt.undodir = undodir
 vim.opt.undofile = true
 
 -- Display settings
@@ -28,9 +30,6 @@ vim.opt.laststatus = 3
 
 -- enable mouse
 vim.opt.mouse = "a"
-
--- wrap text and end of window
-vim.opt.breakindent = true
 
 -- decrease update time
 vim.opt.updatetime = 50
