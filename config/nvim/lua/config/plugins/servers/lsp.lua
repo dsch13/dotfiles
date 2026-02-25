@@ -68,9 +68,6 @@ return {
 	roslyn = {
 		disabled = true,
 	},
-	rzls = {
-		disabled = true,
-	},
 	rust_analyzer = {
 		cmd = { "rust-analyzer" },
 	},

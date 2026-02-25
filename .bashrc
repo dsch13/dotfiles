@@ -76,7 +76,7 @@ export JAVA_HOME="$HOME/.jdks/jbr-21.0.7"
 export PATH="$JAVA_HOME/bin:$ANDROID_SDK_ROOT/tools/bin:$ANDROID_SDK_ROOT/platform-tools:$ANDROID_SDK_ROOT/emulator:$PATH"
 
 # .NET
-export DOTNET_ROOT=/usr/share/dotnet
+export DOTNET_ROOT=/usr/lib/dotnet
 export PATH="$PATH:$DOTNET_ROOT:$DOTNET_ROOT/tools:$HOME/.dotnet/tools"
 
 # PyEnv
@@ -254,9 +254,24 @@ tmuxs() {
   if [ -n "$TMUX" ]; then
     tmux new-session -d -A -s "$name"
     tmux switch-client -t "$name"
+
+    tmux rename-window -t "$name:0" nvim
+    tmux send-keys -t "$name:0" "nvim" C-m
+
+    tmux new-window -t "$name:1" -n opencode
+    tmux send-keys -t "$name:1" "opencode" C-m
+
+    tmux new-window -t "$name:2" -n term
+
+    tmux new-window -t "$name:3" -n dev
+
+    tmux select-window -t "$name:0"
   else
     tmux new-session -A -s "$name"
   fi
 }
 
 source ~/.bash_completion/alacritty
+
+# opencode
+export PATH=/home/dsch/.opencode/bin:$PATH

@@ -10,21 +10,22 @@ return {
 		"saghen/blink.cmp",
 	},
 	config = function()
+		local diagnostics = require("config.plugins.lsp.diagnostics")
+		diagnostics.setup_diagnostics()
 		vim.api.nvim_create_autocmd("LspAttach", {
+
 			group = vim.api.nvim_create_augroup("config-lsp-attach", { clear = true }),
 			callback = function(event)
 				local client = vim.lsp.get_client_by_id(event.data.client_id)
 
 				local keys = require("config.plugins.lsp.keys")
 				local highlight = require("config.plugins.lsp.highlight")
-				local diagnostics = require("config.plugins.lsp.diagnostics")
 				local autocmd = require("config.plugins.lsp.autocmd")
 
 				keys.set_keys(event, client)
 				highlight.highlight(event, client)
-				diagnostics.setup_diagnostics()
 
-				autocmd.setup(event.group)
+				autocmd.setup(event, client)
 			end,
 		})
 
@@ -44,8 +45,14 @@ return {
 			if not server.disabled then
 				local server_config = server.config or {}
 				vim.lsp.config(name, server_config)
+
+				local enabled = true
+				if server.disabled ~= nil then
+					enabled = not server.disabled
+				end
+
 				---@diagnostic disable-next-line: param-type-mismatch
-				vim.lsp.enable(name, server.disabled or true)
+				vim.lsp.enable(name, enabled)
 			end
 		end
 	end,

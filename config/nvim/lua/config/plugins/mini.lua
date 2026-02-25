@@ -12,15 +12,27 @@ return {
 		},
 		config = function()
 			local statusline = require("mini.statusline")
-			vim.api.nvim_set_hl(0, "StatuslineError", { fg = "#eb6f92", bg = "NONE" })
-			vim.api.nvim_set_hl(0, "StatuslineWarn", { fg = "#f6c177", bg = "NONE" })
-			vim.api.nvim_set_hl(0, "StatuslineInfo", { fg = "#9ccfd8", bg = "NONE" })
-			vim.api.nvim_set_hl(0, "StatuslineHint", { fg = "#c4a7e7", bg = "NONE" })
+			vim.api.nvim_set_hl(0, "StatuslineError", { link = "DiagnosticError" })
+			vim.api.nvim_set_hl(0, "StatuslineWarn", { link = "DiagnosticWarn" })
+			vim.api.nvim_set_hl(0, "StatuslineInfo", { link = "DiagnosticInfo" })
+			vim.api.nvim_set_hl(0, "StatuslineHint", { link = "DiagnosticHint" })
 
 			local function custom_location()
 				local line = vim.fn.line(".")
 				local col = vim.fn.virtcol(".")
 				return string.format(" 󰗧 %d:%d", line, col)
+			end
+
+			local function macro_status()
+				local rec = vim.fn.reg_recording()
+				if rec ~= "" then
+					return string.format("REC @%s", rec)
+				end
+
+				local exec = vim.fn.reg_executing()
+				if exec ~= "" then
+					return string.format("PLAY @%s", exec)
+				end
 			end
 
 			statusline.setup({
@@ -29,13 +41,16 @@ return {
 					active = function()
 						local mode, mode_hl = MiniStatusline.section_mode({})
 						local git = MiniStatusline.section_git({})
-						local diagnostics = require("config.plugins.lsp.diagnostics").lsp_diagnostics_summary()
 						local filename = MiniStatusline.section_filename({})
 						local fileinfo = MiniStatusline.section_fileinfo({})
 						local location = custom_location()
+						local macro = macro_status()
+
+						local diagnostics_helper = require("config.plugins.lsp.diagnostics")
+						local diagnostics = diagnostics_helper.lsp_diagnostics_summary()
 
 						return statusline.combine_groups({
-							{ hl = mode_hl, strings = { mode } },
+							{ hl = mode_hl, strings = { mode, macro } },
 							{ hl = "Statusline", strings = { git } },
 							{ hl = "Statusline", strings = { diagnostics } },
 							{ hl = "Statusline", strings = { filename, "%=" } },

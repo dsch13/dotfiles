@@ -20,7 +20,7 @@ vim.opt.undofile = true
 
 -- Display settings
 vim.opt.termguicolors = true
-vim.opt.winborder = "solid"
+vim.opt.winborder = "rounded"
 vim.opt.wrap = true
 vim.opt.showbreak = "↪ "
 vim.opt.breakindent = true
@@ -51,14 +51,6 @@ vim.opt.sidescrolloff = 15
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
 vim.opt.hlsearch = true
-
--- Set clipboard provider based on environment
-vim.schedule(function()
-	vim.opt.clipboard = "unnamedplus"
-	if vim.env.DISPLAY == nil then
-		vim.g.clipboard = "osc52"
-	end
-end)
 
 -- highlight on yank
 vim.api.nvim_create_autocmd("TextYankPost", {
