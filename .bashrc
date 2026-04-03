@@ -119,7 +119,7 @@ alias edf='nvim ~/tools/dotfiles/'
 # Safer core utils
 alias copy='cp'
 alias mv='mv -i'
-alias rm='trash -v'
+alias rm='echo "This is not the command you are looking for."; false'
 alias mkdir='mkdir -p'
 alias ps='ps auxf'
 alias ping='ping -c 10'
@@ -269,8 +269,48 @@ tmuxs() {
     tmux new-session -A -s "$name"
   fi
 }
+# --- SSH agent setup (works well with tmux) ---
+# If we're inside tmux, import SSH agent vars from tmux's global env
+if [ -n "$TMUX" ]; then
+  _sock="$(tmux show-environment -g SSH_AUTH_SOCK 2>/dev/null | sed 's/^SSH_AUTH_SOCK=//')"
+  _pid="$(tmux show-environment -g SSH_AGENT_PID 2>/dev/null | sed 's/^SSH_AGENT_PID=//')"
+  if [ -n "$_sock" ] && [ "$_sock" != "SSH_AUTH_SOCK" ]; then
+    export SSH_AUTH_SOCK="$_sock"
+  fi
+  if [ -n "$_pid" ] && [ "$_pid" != "SSH_AGENT_PID" ]; then
+    export SSH_AGENT_PID="$_pid"
+  fi
+  unset _sock _pid
+fi
 
-[ -f ~/.bash_completion/alacritty ] && source ~/.bash_completion/alacritty
+# Start an ssh-agent if we don't have a working one
+if ! ssh-add -l >/dev/null 2>&1; then
+  eval "$(ssh-agent -s)" >/dev/null
+
+  # If inside tmux, publish the agent vars so future panes inherit them
+  if [ -n "$TMUX" ]; then
+    tmux set-environment -g SSH_AUTH_SOCK "$SSH_AUTH_SOCK"
+    tmux set-environment -g SSH_AGENT_PID "$SSH_AGENT_PID"
+  fi
+fi
+
+# Start ssh-agent if not running
+if ! pgrep -u "$USER" ssh-agent >/dev/null; then
+  eval "$(ssh-agent -s)" >/dev/null
+fi
+
+# Only try to add key if we have a real terminal
+if [ -t 0 ]; then
+  ssh-add -l >/dev/null 2>&1 || ssh-add ~/.ssh/id_ed25519
+fi
+
+# GPG agent setup
+export GPG_TTY="$(tty)"
+
+# Prevent GUI askpass weirdness when no TTY is available
+export SSH_ASKPASS_REQUIRE=never
 
 # opencode
 export PATH=$HOME/.opencode/bin:$PATH
+
+[ -f ~/.bash_completion/alacritty ] && source ~/.bash_completion/alacritty
