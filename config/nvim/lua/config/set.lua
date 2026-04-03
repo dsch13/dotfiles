@@ -59,3 +59,11 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 		vim.hl.on_yank()
 	end,
 })
+
+-- set commentstring for .env files
+vim.api.nvim_create_autocmd({"BufEnter", "BufFilePost"}, {
+    pattern = {".env", ".env.*", "*.env"},
+    callback = function()
+        vim.bo.commentstring = "# %s"
+    end,
+})
