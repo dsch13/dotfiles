@@ -29,11 +29,11 @@ return {
 			desc = "[N]otification history",
 		},
 		{
-			"<leader>db",
+			"<leader>x",
 			function()
 				require("snacks").bufdelete()
 			end,
-			desc = "[D]elete [B]uffer",
+			desc = "Close Buffer",
 		},
 	},
 	init = function()
