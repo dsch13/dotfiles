@@ -1,0 +1,16 @@
+[user]
+	name = Drew Schmit
+	email = drewschmit@gmail.com
+	signingkey = 4288E47CD679E029
+[credential "https://github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+[pull]
+	rebase = false
+[commit]
+	gpgsign = true
+[tag]
+	gpgSign = true
