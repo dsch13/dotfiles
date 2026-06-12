@@ -14,7 +14,7 @@ iatest=$(expr index "$-" i)
 [ -f ~/.bash_profile ] && . ~/.bash_profile
 [ -f ~/.bash_functions ] && . ~/.bash_functions
 
-if [ -n "$SSH_CONNECTION" ]; then
+if [ -n "$SSH_CONNECTION" ] && [[ $- == *i* ]]; then
   echo -ne "\033]0;🌐 SSH: $(hostname)\007"
 fi
 
@@ -178,7 +178,7 @@ alias hammerhead='(cd ~/Bound/Repos/hammerhead && .venv/bin/python Hammerhead.py
 alias boundcert='mkcert -pkcs12 -p12-file kestrel.pfx'
 
 # Dotnet
-alias dnbuild='dotnet build --os linux -p:WarningLevel=0'
+alias dnbuild='dotnet build -p:WarningLevel=0'
 alias dnclean='dotnet clean'
 alias dnrun='dotnet run --os linux -p:WarningLevel=0'
 alias dnrestore='dotnet restore'
@@ -269,6 +269,7 @@ tmuxs() {
     tmux new-session -A -s "$name"
   fi
 }
+
 # --- SSH agent setup (works well with tmux) ---
 # If we're inside tmux, import SSH agent vars from tmux's global env
 if [ -n "$TMUX" ]; then

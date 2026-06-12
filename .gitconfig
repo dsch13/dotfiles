@@ -10,6 +10,7 @@
 	helper = !/usr/bin/gh auth git-credential
 [pull]
 	rebase = false
+	autoSetupRemote
 [commit]
 	gpgsign = true
 [tag]
