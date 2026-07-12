@@ -72,7 +72,7 @@ export LESS_TERMCAP_us=$'\E[01;32m'
 
 # Android
 export ANDROID_SDK_ROOT="$HOME/Android/Sdk"
-export JAVA_HOME="$HOME/.jdks/jbr-21.0.7"
+export JAVA_HOME="$HOME/.jdks/jbr-21.0.8"
 export PATH="$JAVA_HOME/bin:$ANDROID_SDK_ROOT/tools/bin:$ANDROID_SDK_ROOT/platform-tools:$ANDROID_SDK_ROOT/emulator:$PATH"
 
 # .NET
@@ -114,6 +114,7 @@ eval "$(zoxide init bash)"
 # Bash management
 alias ebrc='nvim ~/.bashrc'
 alias reload='source ~/.bashrc && echo ".bashrc reloaded"'
+alias reload-ghostty='systemctl reload --user app-com.mitchellh.ghostty.service'
 alias edf='nvim ~/tools/dotfiles/'
 
 # Safer core utils
@@ -295,18 +296,13 @@ if ! ssh-add -l >/dev/null 2>&1; then
   fi
 fi
 
-# Start ssh-agent if not running
-if ! pgrep -u "$USER" ssh-agent >/dev/null; then
-  eval "$(ssh-agent -s)" >/dev/null
-fi
-
 # Only try to add key if we have a real terminal
 if [ -t 0 ]; then
   ssh-add -l >/dev/null 2>&1 || ssh-add ~/.ssh/id_ed25519
 fi
 
 # GPG agent setup
-export GPG_TTY="$(tty)"
+export GPG_TTY=$(tty)
 
 # Prevent GUI askpass weirdness when no TTY is available
 export SSH_ASKPASS_REQUIRE=never
@@ -314,4 +310,4 @@ export SSH_ASKPASS_REQUIRE=never
 # opencode
 export PATH=$HOME/.opencode/bin:$PATH
 
-[ -f ~/.bash_completion/alacritty ] && source ~/.bash_completion/alacritty
+source /usr/share/bash-completion/completions/ghostty.bash
