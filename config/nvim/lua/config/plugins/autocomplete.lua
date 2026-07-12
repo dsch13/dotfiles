@@ -90,6 +90,7 @@ return {
 	opts = {
 		keymap = {
 			preset = "default",
+			["<C-q>"] = { "hide" },
 		},
 		snippets = {
 			preset = "luasnip",
@@ -107,13 +108,37 @@ return {
 			nerd_font_variant = "mono",
 		},
 		sources = {
-			default = { "avante", "lsp", "path", "snippets", "buffer" },
+			default = { "lsp", "path", "snippets", "buffer" },
 			providers = {
-				avante = {
-					module = "blink-cmp-avante",
-					name = "Avante",
+				-- avante = {
+				-- 	module = "blink-cmp-avante",
+				-- 	name = "Avante",
+				-- },
+				lsp = {
+					score_offset = 10,
+				},
+				snippets = {
+					score_offset = 5,
+				},
+				path = {
+					score_offset = 3,
+				},
+				buffer = {
+					min_keyword_length = 3,
+					score_offset = -3,
 				},
 			},
+		},
+		cmdline = {
+			enabled = true,
+			keymap = { preset = "default" },
+			completion = {
+				menu = { auto_show = true },
+			},
+		},
+		signature = {
+			enabled = true,
+			window = { border = "rounded" },
 		},
 		fuzzy = { implementation = "prefer_rust" },
 		completion = {
@@ -122,7 +147,45 @@ return {
 				auto_show_delay_ms = 150,
 				window = { border = "rounded" },
 			},
-			menu = { border = "rounded" },
+			menu = {
+				border = "rounded",
+				draw = {
+					columns = {
+						{ "kind_icon", gap = 1 },
+						{ "label" },
+						{ "kind" },
+						{ "source_icon" },
+					},
+					components = {
+						source_icon = {
+							ellipsis = false,
+							text = function(ctx)
+								local source_icons = {
+									lsp = "󰿘",
+									path = "󰉋",
+									snippets = "",
+									buffer = "󰈙",
+									cmdline = "",
+									luasnip = "",
+									copilot = "",
+									avante = "",
+									lazydev = "󰒲",
+									nvim_lsp = "󰿘",
+									treesitter = "",
+									emoji = "󰞅",
+									calc = "󰃬",
+									spell = "󰓆",
+									dictionary = "󰂺",
+									git = "",
+									tags = "",
+									omni = "󰮄",
+								}
+								return source_icons[ctx.source_name:lower()] or "󰜟"
+							end,
+						},
+					},
+				},
+			},
 			ghost_text = { enabled = false },
 		},
 	},

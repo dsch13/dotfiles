@@ -41,3 +41,35 @@ free-port() {
     echo "Operation cancelled"
   fi
 }
+
+kill-tmux() {
+  local servers
+  # Safely find socket files without alias or color interference
+  servers="$(find "/tmp/tmux-$(id -u)/" -maxdepth 1 -type s -printf "%f\n" 2>/dev/null)"
+
+  if [ -z "$servers" ]; then
+    echo "No tmux servers found."
+    return 0
+  fi
+
+  local choice
+  if [ "$(echo "$servers" | wc -l)" -eq 1 ]; then
+    # Single server - auto-select it
+    choice="$servers"
+    echo "Found tmux server: $choice"
+  else
+    # Multiple servers - use fzf to select
+    choice="$(echo "$servers" | fzf --prompt="Select tmux server to kill: ")"
+    [ -z "$choice" ] && return 0
+  fi
+
+  # Confirm and kill
+  read -r -p "Kill tmux server '$choice'? [y/N] " response
+  if [[ "$response" =~ ^[Yy]$ ]]; then
+    echo "Killing tmux server '$choice'"
+    # tmux -L specifies the socket name to target
+    tmux -L "$choice" kill-server
+  else
+    echo "Operation cancelled"
+  fi
+}
