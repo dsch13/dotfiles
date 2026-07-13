@@ -38,7 +38,6 @@ return {
 			vim.keymap.set("n", "<leader>gth", "<cmd>diffget //2<CR>", { desc = "[G]it [T]ake Left " })
 			vim.keymap.set("n", "<leader>gtl", "<cmd>diffget //3<CR>", { desc = "[G]it [T]ake Right " })
 		end,
-		init = function() end,
 	},
 	{
 		"lewis6991/gitsigns.nvim",
@@ -51,6 +50,17 @@ return {
 				topdelete = { text = "‾" },
 				changedelete = { text = "~" },
 			},
+			current_line_blame = false,
+			current_line_blame_opts = {
+				delay = 300,
+				virt_text_pos = "eol",
+			},
+			on_attach = function(bufnr)
+				vim.keymap.set("n", "<leader>tB", "<cmd>Gitsigns toggle_current_line_blame<CR>", {
+					buffer = bufnr,
+					desc = "[T]oggle git [B]lame line",
+				})
+			end,
 		},
 	},
 	{

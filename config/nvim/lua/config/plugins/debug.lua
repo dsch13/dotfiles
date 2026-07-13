@@ -1,6 +1,7 @@
 return {
 	"jay-babu/mason-nvim-dap.nvim",
 	cmd = { "DapContinue", "DapToggleBreakpoint", "DapTerminate", "DapStepOver", "DapStepInto", "DapStepOut" },
+	keys = { "<F5>", "<F10>", "<F11>", "<F12>", "<leader>b" },
 	dependencies = {
 		"williamboman/mason.nvim",
 		"mfussenegger/nvim-dap",
@@ -8,7 +9,6 @@ return {
 		"rcarriga/nvim-dap-ui",
 		"theHamsta/nvim-dap-virtual-text",
 		"jbyuki/one-small-step-for-vimkind",
-		"microsoft/debugpy",
 		{ "Joakker/lua-json5", build = "./install.sh" },
 		{
 			"mfussenegger/nvim-dap-python",

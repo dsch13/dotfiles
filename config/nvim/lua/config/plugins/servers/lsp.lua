@@ -3,6 +3,7 @@
 --- @field config table
 --- @field disabled boolean
 --- @field install boolean
+--- @field mason string
 
 --- @type ServerDefinition[]
 return {
@@ -14,24 +15,30 @@ return {
 	},
 	["bashls"] = {
 		cmd = { "bash-language-server", "start" },
+		mason = "bash-language-server",
 		config = {
 			filetypes = { "bash", "sh" },
 		},
 	},
 	cssls = {
 		cmd = { "vscode-css-language-server", "--stdio" },
+		mason = "css-lsp",
 	},
 	html = {
 		cmd = { "vscode-html-language-server", "--stdio" },
+		mason = "html-lsp",
 	},
 	tailwindcss = {
 		cmd = { "tailwindcss-language-server", "--stdio" },
+		mason = "tailwindcss-language-server",
 	},
 	vue_ls = {
 		cmd = { "vue-language-server", "--stdio" },
+		mason = "vue-language-server",
 	},
 	lua_ls = {
 		cmd = { "lua-language-server" },
+		mason = "lua-language-server",
 		config = {
 			settings = {
 				Lua = {
@@ -67,8 +74,10 @@ return {
 	},
 	roslyn = {
 		disabled = true,
+		install = false,
 	},
 	rust_analyzer = {
 		cmd = { "rust-analyzer" },
+		mason = "rust-analyzer",
 	},
 }

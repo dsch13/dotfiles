@@ -7,9 +7,7 @@ return {
 		dashboard = require("config.plugins.snacks.dashboard").dashboard,
 		indent = { enabled = true },
 		input = { enabled = true },
-		notifier = {
-			enabled = true,
-		},
+		notifier = { enabled = false },
 		quickfile = { enabled = true },
 		words = { enabled = true },
 		---@class snacks.scroll.Config
@@ -21,13 +19,6 @@ return {
 		},
 	},
 	keys = {
-		{
-			"<leader>n",
-			function()
-				require("snacks").notifier.show_history()
-			end,
-			desc = "[N]otification history",
-		},
 		{
 			"<leader>x",
 			function()
@@ -46,14 +37,6 @@ return {
 				end
 				_G.bt = function()
 					Snacks.debug.backtrace()
-				end
-				print = function(...)
-					local print_safe_args = {}
-					local _ = { ... }
-					for i = 1, #_ do
-						table.insert(print_safe_args, tostring(_[i]))
-					end
-					Snacks.notifier.notify(table.concat(print_safe_args, " "), "info")
 				end
 			end,
 		})

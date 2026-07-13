@@ -50,7 +50,7 @@ M.setup = function(event, client)
 			desc = "Roslyn: refresh diagnostics for current buffer",
 			callback = function()
 				-- Only attempt if the client is still valid
-				if not client or client.is_stopped() then
+				if not client or client:is_stopped() then
 					return
 				end
 				local params = { textDocument = vim.lsp.util.make_text_document_params(bufnr) }

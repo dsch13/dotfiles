@@ -45,10 +45,6 @@ M.setup = function(dap, dapui)
 		dap.terminate()
 	end, { desc = "[D]ebug [D]etach" })
 
-	vim.keymap.set("n", "<leader>dx", function()
-		dap.terminate()
-	end, { desc = "[D]ebug E[x]it/terminate" })
-
 	vim.keymap.set("n", "<leader>dn", function()
 		require("osv").launch({ port = 8086 })
 	end, { desc = "[D]ebug [N]eovim" })
@@ -75,8 +71,6 @@ M.setup = function(dap, dapui)
 
                 <leader>dc - Run to cursor
                 <leader>dd - Detach
-                <leader>dx - Terminate
-
                 <leader>dn - Debug Neovim (OSV)
             ]],
 			vim.log.levels.INFO,

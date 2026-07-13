@@ -2,10 +2,8 @@
 return {
 	"neovim/nvim-lspconfig",
 	event = { "BufReadPre", "BufNewFile" },
-	lazy = true,
 	dependencies = {
 		"williamboman/mason.nvim",
-		"williamboman/mason-lspconfig.nvim",
 		"j-hui/fidget.nvim",
 		"saghen/blink.cmp",
 	},

@@ -29,14 +29,12 @@ return {
 			vim.list_extend(ensure_installed, require("config.plugins.servers.formatter"))
 			vim.list_extend(ensure_installed, require("config.plugins.servers.linter"))
 
-			local lsp_servers = require("config.plugins.servers.lsp")
-			vim.list_extend(
-				ensure_installed,
-				vim.tbl_filter(function(server)
-					local lsp_config = lsp_servers[server]
-					return lsp_config == nil or lsp_config.install ~= false
-				end, vim.tbl_keys(lsp_servers))
-			)
+		local lsp_servers = require("config.plugins.servers.lsp")
+		for name, server in pairs(lsp_servers) do
+			if server.install ~= false then
+				table.insert(ensure_installed, server.mason or name)
+			end
+		end
 
 			require("mason-tool-installer").setup({
 				ensure_installed = ensure_installed,

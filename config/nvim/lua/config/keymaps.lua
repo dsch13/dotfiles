@@ -29,7 +29,7 @@ vim.keymap.set("n", "n", "nzzzv")
 vim.keymap.set("n", "N", "Nzzzv")
 
 -- Utility for updating config live
-vim.keymap.set("n", "<space>x", "<cmd>source %<CR>")
+vim.keymap.set("n", "<leader>X", "<cmd>source %<CR>", { desc = "Source current file" })
 
 -- clear highlights on search when pressing <Esc> in normal mode
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")

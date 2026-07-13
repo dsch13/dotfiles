@@ -2,6 +2,9 @@ return {
 	{
 		"folke/noice.nvim",
 		event = "VeryLazy",
+		keys = {
+			{ "<leader>n", "<cmd>Noice history<CR>", desc = "[N]otification history" },
+		},
 		dependencies = {
 			"rcarriga/nvim-notify",
 		},
@@ -43,9 +46,6 @@ return {
 			stages = "fade_in_slide_out",
 			timeout = 2500,
 			render = "wrapped-compact",
-			on_open = function(win)
-				-- vim.api.nvim_win_set_config(win, { border = "rounded" })
-			end,
 		},
 		config = function(_, opts)
 			local notify = require("notify")

@@ -1,1 +1,1 @@
-return { "mypy" }
+return { "mypy", "ruff" }

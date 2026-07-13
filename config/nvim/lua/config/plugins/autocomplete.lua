@@ -108,12 +108,8 @@ return {
 			nerd_font_variant = "mono",
 		},
 		sources = {
-			default = { "lsp", "path", "snippets", "buffer" },
+			default = { "lsp", "path", "snippets", "buffer", "omni" },
 			providers = {
-				-- avante = {
-				-- 	module = "blink-cmp-avante",
-				-- 	name = "Avante",
-				-- },
 				lsp = {
 					score_offset = 10,
 				},
@@ -167,8 +163,6 @@ return {
 									buffer = "󰈙",
 									cmdline = "",
 									luasnip = "",
-									copilot = "",
-									avante = "",
 									lazydev = "󰒲",
 									nvim_lsp = "󰿘",
 									treesitter = "",

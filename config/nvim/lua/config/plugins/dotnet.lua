@@ -6,8 +6,6 @@ return {
 	{
 		"seblyng/roslyn.nvim",
 		ft = { "cs", "razor" },
-		event = { "BufReadPre", "BufNewFile" },
-		dependencies = {},
 		config = function()
 			require("roslyn").setup({
 				filewatching = "off",

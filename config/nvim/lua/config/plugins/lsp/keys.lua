@@ -18,7 +18,7 @@ function M.set_keys(event, client)
 
 	map("gD", vim.lsp.buf.declaration, "[G]oto [D]eclaration")
 	map("gd", require("telescope.builtin").lsp_definitions, "[G]oto [D]efinition")
-	map("gt", require("telescope.builtin").lsp_type_definitions, "[G]oto [D]efinition")
+	map("gt", require("telescope.builtin").lsp_type_definitions, "[G]oto [T]ype Definition")
 	map("gu", require("telescope.builtin").lsp_references, "[G]oto [U]sages")
 	map("gi", require("telescope.builtin").lsp_implementations, "[G]oto [I]mplementation")
 	map("ge", function()
