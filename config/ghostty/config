@@ -19,3 +19,15 @@ clipboard-read = allow
 clipboard-write = allow
 
 term = xterm-256color
+#
+# Hide the tab bar completely
+
+# Unbind native tab shortcuts
+keybind = super+t=unbind
+keybind = super+shift+t=unbind
+keybind = ctrl+shift+t=unbind
+
+# Unbind native split shortcuts
+keybind = super+d=unbind
+keybind = super+shift+d=unbind
+keybind = ctrl+shift+d=unbind
